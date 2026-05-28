@@ -15,12 +15,10 @@ async def main():
     print('Бот запущен! Ищу ключи...')
     client = TelegramClient('bot', API_ID, API_HASH)
     
-    # ВСТАВЬТЕ КОД СЮДА (тот, что пришёл в Telegram)
-    CODE = 64839  # ЗАМЕНИТЕ НА ВАШ КОД
+    # Код подтверждения из Telegram
+    await client.start(PHONE, code_callback=lambda: 67053)
     
-       # ВСТАВЛЕН КОД 48939
-    await client.start(PHONE, code_callback=lambda: 64839)
-    print('✅ Авторизован!')
+    print('✅ Авторизация успешна!')
     
     @client.on(events.NewMessage(chats=CHANNELS))
     async def handler(event):
@@ -28,7 +26,7 @@ async def main():
         if text:
             matches = KEY_PATTERN.findall(text)
             for key in matches:
-                print(f'КЛЮЧ: {key}')
+                print(f'🔑 НАЙДЕН КЛЮЧ: {key}')
     
     await client.run_until_disconnected()
 
