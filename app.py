@@ -16,7 +16,7 @@ async def main():
     client = TelegramClient('bot', API_ID, API_HASH)
     
     # ВСТАВЬТЕ КОД СЮДА (тот, что пришёл в Telegram)
-    CODE = 12345  # ЗАМЕНИТЕ НА ВАШ КОД
+    CODE = 64839  # ЗАМЕНИТЕ НА ВАШ КОД
     
        # ВСТАВЛЕН КОД 48939
     await client.start(PHONE, code_callback=lambda: 64839)
