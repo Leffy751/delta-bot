@@ -18,7 +18,8 @@ async def main():
     # ВСТАВЬТЕ КОД СЮДА (тот, что пришёл в Telegram)
     CODE = 12345  # ЗАМЕНИТЕ НА ВАШ КОД
     
-    await client.start(PHONE, code_callback=lambda: CODE)
+       # ВСТАВЛЕН КОД 48939
+    await client.start(PHONE, code_callback=lambda: 48939)
     print('✅ Авторизован!')
     
     @client.on(events.NewMessage(chats=CHANNELS))
