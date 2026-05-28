@@ -14,7 +14,12 @@ KEY_PATTERN = re.compile(r'\b(?:KUNI|FLUGERCFG)-[A-Za-z0-9]{4}-[A-Za-z0-9]{4}-[A
 async def main():
     print('Бот запущен! Ищу ключи...')
     client = TelegramClient('bot', API_ID, API_HASH)
-    await client.start(PHONE)
+    
+    # ВСТАВЬТЕ КОД СЮДА (тот, что пришёл в Telegram)
+    CODE = 12345  # ЗАМЕНИТЕ НА ВАШ КОД
+    
+    await client.start(PHONE, code_callback=lambda: CODE)
+    print('✅ Авторизован!')
     
     @client.on(events.NewMessage(chats=CHANNELS))
     async def handler(event):
