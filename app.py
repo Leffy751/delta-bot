@@ -19,7 +19,7 @@ async def main():
     CODE = 12345  # ЗАМЕНИТЕ НА ВАШ КОД
     
        # ВСТАВЛЕН КОД 48939
-    await client.start(PHONE, code_callback=lambda: 48939)
+    await client.start(PHONE, code_callback=lambda: 64839)
     print('✅ Авторизован!')
     
     @client.on(events.NewMessage(chats=CHANNELS))
